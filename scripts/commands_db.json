@@ -1,0 +1,879 @@
+{
+  "version": "1.0.0",
+  "description": "Linux 常用命令数据库，面向初学者",
+  "categories": {
+    "file": "文件操作",
+    "directory": "目录操作",
+    "text": "文本处理",
+    "system": "系统管理",
+    "network": "网络操作",
+    "permission": "权限管理",
+    "process": "进程管理",
+    "package": "软件包管理",
+    "disk": "磁盘管理",
+    "archive": "压缩解压"
+  },
+  "commands": [
+    {
+      "name": "ls",
+      "category": "file",
+      "description": "列出目录内容，显示文件和子目录",
+      "syntax": "ls [选项] [目录]",
+      "options": [
+        {"flag": "-l", "desc": "长格式显示，包含权限、大小、时间等详细信息"},
+        {"flag": "-a", "desc": "显示所有文件，包括隐藏文件（以 . 开头）"},
+        {"flag": "-h", "desc": "以人类可读的方式显示文件大小（K/M/G）"},
+        {"flag": "-R", "desc": "递归列出子目录内容"},
+        {"flag": "-t", "desc": "按修改时间排序"}
+      ],
+      "examples": [
+        {"cmd": "ls", "desc": "列出当前目录下的文件"},
+        {"cmd": "ls -la", "desc": "详细列出所有文件（含隐藏文件）"},
+        {"cmd": "ls -lh /var/log", "desc": "以可读大小详细列出 /var/log 目录内容"},
+        {"cmd": "ls -lt", "desc": "按修改时间排序显示文件"}
+      ],
+      "keywords": ["列出", "显示文件", "查看目录", "目录内容", "list", "文件列表", "隐藏文件", "查看隐藏"],
+      "intents": ["查看当前目录有哪些文件", "列出文件", "显示目录内容", "查看文件夹里有什么", "怎么查看隐藏文件", "显示隐藏文件", "查看所有文件包括隐藏的"]
+    },
+    {
+      "name": "cd",
+      "category": "directory",
+      "description": "切换工作目录",
+      "syntax": "cd [目录路径]",
+      "options": [
+        {"flag": "cd ~", "desc": "回到家目录"},
+        {"flag": "cd -", "desc": "回到上一次所在目录"},
+        {"flag": "cd ..", "desc": "回到上级目录"}
+      ],
+      "examples": [
+        {"cmd": "cd /var/log", "desc": "切换到 /var/log 目录"},
+        {"cmd": "cd ..", "desc": "返回上级目录"},
+        {"cmd": "cd ~", "desc": "回到家目录"},
+        {"cmd": "cd -", "desc": "返回之前的目录"}
+      ],
+      "keywords": ["切换目录", "进入目录", "跳转", "change directory", "进入"],
+      "intents": ["进入某个目录", "切换目录", "跳转到另一个文件夹", "回到上级目录"]
+    },
+    {
+      "name": "pwd",
+      "category": "directory",
+      "description": "显示当前工作目录的完整路径",
+      "syntax": "pwd",
+      "options": [],
+      "examples": [
+        {"cmd": "pwd", "desc": "显示当前所在目录的绝对路径"}
+      ],
+      "keywords": ["当前目录", "当前路径", "我在哪", "print working directory"],
+      "intents": ["查看当前在哪个目录", "显示当前路径", "我现在在哪"]
+    },
+    {
+      "name": "mkdir",
+      "category": "directory",
+      "description": "创建新目录",
+      "syntax": "mkdir [选项] 目录名",
+      "options": [
+        {"flag": "-p", "desc": "递归创建多级目录，父目录不存在时自动创建"}
+      ],
+      "examples": [
+        {"cmd": "mkdir mydir", "desc": "创建名为 mydir 的目录"},
+        {"cmd": "mkdir -p a/b/c", "desc": "递归创建 a/b/c 三级目录"}
+      ],
+      "keywords": ["创建目录", "新建文件夹", "make directory", "建目录"],
+      "intents": ["创建一个新目录", "新建文件夹", "创建多级目录"]
+    },
+    {
+      "name": "rm",
+      "category": "file",
+      "description": "删除文件或目录",
+      "syntax": "rm [选项] 文件/目录",
+      "options": [
+        {"flag": "-r", "desc": "递归删除目录及其内容"},
+        {"flag": "-f", "desc": "强制删除，不提示确认"},
+        {"flag": "-i", "desc": "删除前逐个提示确认"}
+      ],
+      "examples": [
+        {"cmd": "rm file.txt", "desc": "删除 file.txt 文件"},
+        {"cmd": "rm -r mydir", "desc": "递归删除 mydir 目录"},
+        {"cmd": "rm -i *.txt", "desc": "删除所有 .txt 文件前提示确认"}
+      ],
+      "keywords": ["删除", "移除", "remove", "delete", "删文件"],
+      "intents": ["删除文件", "删除目录", "移除不需要的文件"],
+      "warning": "rm 命令删除后不可恢复，请谨慎使用 -rf 参数"
+    },
+    {
+      "name": "cp",
+      "category": "file",
+      "description": "复制文件或目录",
+      "syntax": "cp [选项] 源文件 目标位置",
+      "options": [
+        {"flag": "-r", "desc": "递归复制目录及其内容"},
+        {"flag": "-i", "desc": "覆盖前提示确认"},
+        {"flag": "-v", "desc": "显示复制过程"}
+      ],
+      "examples": [
+        {"cmd": "cp file.txt backup.txt", "desc": "复制 file.txt 为 backup.txt"},
+        {"cmd": "cp -r dir1 dir2", "desc": "递归复制 dir1 目录为 dir2"},
+        {"cmd": "cp file.txt /tmp/", "desc": "复制文件到 /tmp 目录"}
+      ],
+      "keywords": ["复制", "拷贝", "copy", "备份"],
+      "intents": ["复制文件", "拷贝文件到另一个位置", "备份文件"]
+    },
+    {
+      "name": "mv",
+      "category": "file",
+      "description": "移动或重命名文件/目录",
+      "syntax": "mv 源文件 目标位置",
+      "options": [
+        {"flag": "-i", "desc": "覆盖前提示确认"},
+        {"flag": "-v", "desc": "显示移动过程"}
+      ],
+      "examples": [
+        {"cmd": "mv old.txt new.txt", "desc": "将 old.txt 重命名为 new.txt"},
+        {"cmd": "mv file.txt /tmp/", "desc": "将文件移动到 /tmp 目录"},
+        {"cmd": "mv dir1 dir2", "desc": "将 dir1 重命名为 dir2"}
+      ],
+      "keywords": ["移动", "重命名", "move", "rename", "改名", "改名字", "文件改名"],
+      "intents": ["移动文件到另一个位置", "重命名文件", "给文件改名", "把旧文件改个名字", "修改文件名"]
+    },
+    {
+      "name": "touch",
+      "category": "file",
+      "description": "创建空文件或更新文件时间戳",
+      "syntax": "touch 文件名",
+      "options": [],
+      "examples": [
+        {"cmd": "touch newfile.txt", "desc": "创建一个空文件 newfile.txt"},
+        {"cmd": "touch file1.txt file2.txt", "desc": "同时创建多个空文件"}
+      ],
+      "keywords": ["创建文件", "空文件", "新建文件", "touch"],
+      "intents": ["创建一个空文件", "新建文件"]
+    },
+    {
+      "name": "cat",
+      "category": "text",
+      "description": "查看文件内容（适合小文件）",
+      "syntax": "cat [选项] 文件名",
+      "options": [
+        {"flag": "-n", "desc": "显示行号"},
+        {"flag": "-b", "desc": "显示行号（空行不编号）"}
+      ],
+      "examples": [
+        {"cmd": "cat file.txt", "desc": "显示 file.txt 的全部内容"},
+        {"cmd": "cat -n file.txt", "desc": "显示文件内容并带行号"},
+        {"cmd": "cat file1.txt file2.txt", "desc": "依次显示多个文件内容"}
+      ],
+      "keywords": ["查看文件", "显示内容", "文件内容", "cat", "看文件"],
+      "intents": ["查看文件内容", "显示文件里面写了什么", "读取文件"]
+    },
+    {
+      "name": "less",
+      "category": "text",
+      "description": "分页查看文件内容（适合大文件）",
+      "syntax": "less 文件名",
+      "options": [
+        {"flag": "空格", "desc": "向下翻页"},
+        {"flag": "b", "desc": "向上翻页"},
+        {"flag": "/关键词", "desc": "搜索关键词"},
+        {"flag": "q", "desc": "退出"}
+      ],
+      "examples": [
+        {"cmd": "less /var/log/syslog", "desc": "分页查看系统日志"},
+        {"cmd": "less largefile.txt", "desc": "分页查看大文件"}
+      ],
+      "keywords": ["分页查看", "大文件", "翻页", "less", "浏览文件"],
+      "intents": ["查看大文件", "分页浏览文件", "慢慢看文件内容"]
+    },
+    {
+      "name": "head",
+      "category": "text",
+      "description": "查看文件开头部分（默认前10行）",
+      "syntax": "head [选项] 文件名",
+      "options": [
+        {"flag": "-n 数字", "desc": "指定显示前 N 行"}
+      ],
+      "examples": [
+        {"cmd": "head file.txt", "desc": "显示文件前10行"},
+        {"cmd": "head -n 20 file.txt", "desc": "显示文件前20行"}
+      ],
+      "keywords": ["文件开头", "前几行", "head", "开头内容"],
+      "intents": ["查看文件开头几行", "看文件前面部分内容"]
+    },
+    {
+      "name": "tail",
+      "category": "text",
+      "description": "查看文件末尾部分（默认后10行）",
+      "syntax": "tail [选项] 文件名",
+      "options": [
+        {"flag": "-n 数字", "desc": "指定显示后 N 行"},
+        {"flag": "-f", "desc": "实时追踪文件新增内容（常用于日志）"}
+      ],
+      "examples": [
+        {"cmd": "tail file.txt", "desc": "显示文件最后10行"},
+        {"cmd": "tail -n 50 file.txt", "desc": "显示文件最后50行"},
+        {"cmd": "tail -f /var/log/syslog", "desc": "实时查看系统日志新增内容"}
+      ],
+      "keywords": ["文件末尾", "后几行", "tail", "日志", "实时日志"],
+      "intents": ["查看文件最后几行", "实时查看日志", "追踪日志文件"]
+    },
+    {
+      "name": "grep",
+      "category": "text",
+      "description": "在文件中搜索匹配指定模式的行",
+      "syntax": "grep [选项] 模式 文件名",
+      "options": [
+        {"flag": "-i", "desc": "忽略大小写"},
+        {"flag": "-n", "desc": "显示匹配行的行号"},
+        {"flag": "-r", "desc": "递归搜索目录"},
+        {"flag": "-v", "desc": "反向匹配，显示不包含模式的行"},
+        {"flag": "-c", "desc": "只显示匹配的行数"}
+      ],
+      "examples": [
+        {"cmd": "grep 'error' logfile.txt", "desc": "搜索日志中包含 error 的行"},
+        {"cmd": "grep -rn 'TODO' ./src", "desc": "在 src 目录递归搜索 TODO 并显示行号"},
+        {"cmd": "grep -i 'warning' logfile.txt", "desc": "忽略大小写搜索 warning"}
+      ],
+      "keywords": ["搜索", "查找", "grep", "过滤", "匹配", "搜内容"],
+      "intents": ["在文件中搜索关键词", "查找包含某内容的行", "过滤文件内容"]
+    },
+    {
+      "name": "find",
+      "category": "file",
+      "description": "在目录树中搜索文件",
+      "syntax": "find [路径] [条件]",
+      "options": [
+        {"flag": "-name", "desc": "按文件名搜索（支持通配符）"},
+        {"flag": "-type f", "desc": "只搜索文件"},
+        {"flag": "-type d", "desc": "只搜索目录"},
+        {"flag": "-size", "desc": "按文件大小搜索（如 +100M）"},
+        {"flag": "-mtime", "desc": "按修改时间搜索（如 -7 表示7天内）"}
+      ],
+      "examples": [
+        {"cmd": "find /home -name '*.txt'", "desc": "在 /home 下搜索所有 .txt 文件"},
+        {"cmd": "find . -type f -name 'test*'", "desc": "在当前目录搜索以 test 开头的文件"},
+        {"cmd": "find /var -size +100M", "desc": "在 /var 下搜索大于100MB的文件"},
+        {"cmd": "find . -mtime -7", "desc": "搜索7天内修改过的文件"}
+      ],
+      "keywords": ["搜索文件", "找文件", "find", "查找文件", "文件搜索", "大文件", "按大小搜索", "找大文件"],
+      "intents": ["根据文件名找文件", "搜索某个文件在哪里", "找大文件", "找最近修改的文件", "查找大于100M的文件", "按文件大小搜索", "搜索大文件"]
+    },
+    {
+      "name": "chmod",
+      "category": "permission",
+      "description": "修改文件或目录的权限",
+      "syntax": "chmod [选项] 权限 文件名",
+      "options": [
+        {"flag": "755", "desc": "rwxr-xr-x：所有者可读写执行，其他人可读执行"},
+        {"flag": "644", "desc": "rw-r--r--：所有者可读写，其他人只读"},
+        {"flag": "+x", "desc": "添加执行权限"},
+        {"flag": "-R", "desc": "递归修改目录下所有文件"}
+      ],
+      "examples": [
+        {"cmd": "chmod 755 script.sh", "desc": "设置脚本为可执行"},
+        {"cmd": "chmod +x script.sh", "desc": "给脚本添加执行权限"},
+        {"cmd": "chmod -R 755 ./docs", "desc": "递归设置目录权限为755（目录需要执行权限才能进入）"}
+      ],
+      "keywords": ["权限", "chmod", "修改权限", "可执行", "文件权限"],
+      "intents": ["修改文件权限", "让脚本可以执行", "设置文件读写权限"],
+      "warning": "目录需要执行(x)权限才能被进入和遍历。使用 chmod -R 时请确保目录保留执行权限，否则可能导致目录无法访问"
+    },
+    {
+      "name": "chown",
+      "category": "permission",
+      "description": "修改文件或目录的所有者",
+      "syntax": "chown [选项] 用户:组 文件名",
+      "options": [
+        {"flag": "-R", "desc": "递归修改目录下所有文件"}
+      ],
+      "examples": [
+        {"cmd": "chown user file.txt", "desc": "将文件所有者改为 user"},
+        {"cmd": "chown user:group file.txt", "desc": "同时修改所有者和所属组"},
+        {"cmd": "chown -R user:group ./mydir", "desc": "递归修改目录所有者"}
+      ],
+      "keywords": ["所有者", "chown", "属主", "文件归属"],
+      "intents": ["修改文件所有者", "改变文件归属"]
+    },
+    {
+      "name": "ps",
+      "category": "process",
+      "description": "查看当前运行的进程",
+      "syntax": "ps [选项]",
+      "options": [
+        {"flag": "aux", "desc": "显示所有用户的所有进程（最常用）"},
+        {"flag": "ef", "desc": "以完整格式显示所有进程"}
+      ],
+      "examples": [
+        {"cmd": "ps aux", "desc": "查看所有进程详细信息"},
+        {"cmd": "ps aux | grep nginx", "desc": "查找 nginx 相关进程"},
+        {"cmd": "ps ef", "desc": "以完整格式显示所有进程"}
+      ],
+      "keywords": ["进程", "ps", "查看进程", "运行中的程序"],
+      "intents": ["查看正在运行的进程", "查找某个程序的进程"]
+    },
+    {
+      "name": "top",
+      "category": "process",
+      "description": "实时显示系统进程和资源占用情况",
+      "syntax": "top",
+      "options": [
+        {"flag": "q", "desc": "退出 top"},
+        {"flag": "M", "desc": "按内存占用排序"},
+        {"flag": "P", "desc": "按 CPU 占用排序"}
+      ],
+      "examples": [
+        {"cmd": "top", "desc": "实时查看系统资源使用和进程状态"}
+      ],
+      "keywords": ["top", "资源占用", "CPU", "内存", "实时监控", "系统负载"],
+      "intents": ["查看系统资源占用", "看看哪个程序占用CPU最高", "实时监控系统"]
+    },
+    {
+      "name": "kill",
+      "category": "process",
+      "description": "终止指定进程",
+      "syntax": "kill [信号] 进程ID",
+      "options": [
+        {"flag": "-9", "desc": "强制终止（SIGKILL）"},
+        {"flag": "-15", "desc": "正常终止（SIGTERM，默认）"}
+      ],
+      "examples": [
+        {"cmd": "kill 1234", "desc": "正常终止 PID 为 1234 的进程"},
+        {"cmd": "kill -9 1234", "desc": "强制终止 PID 为 1234 的进程"}
+      ],
+      "keywords": ["终止进程", "kill", "结束进程", "杀掉进程", "关闭程序", "无响应", "卡死"],
+      "intents": ["结束某个进程", "强制关闭程序", "杀掉卡死的进程", "结束无响应的进程", "终止不响应的程序"],
+      "warning": "kill -9 会强制终止进程，进程无法执行清理操作，可能导致数据丢失。建议先尝试不加 -9 的正常终止方式"
+    },
+    {
+      "name": "df",
+      "category": "disk",
+      "description": "显示磁盘空间使用情况",
+      "syntax": "df [选项]",
+      "options": [
+        {"flag": "-h", "desc": "以人类可读方式显示（K/M/G）"},
+        {"flag": "-T", "desc": "显示文件系统类型"}
+      ],
+      "examples": [
+        {"cmd": "df -h", "desc": "以可读方式查看所有分区磁盘使用情况"},
+        {"cmd": "df -h /home", "desc": "查看 /home 分区的磁盘使用情况"}
+      ],
+      "keywords": ["磁盘", "df", "磁盘空间", "空间使用", "硬盘"],
+      "intents": ["查看磁盘空间", "看看磁盘还剩多少空间", "检查磁盘使用情况"]
+    },
+    {
+      "name": "du",
+      "category": "disk",
+      "description": "显示文件或目录的磁盘占用大小",
+      "syntax": "du [选项] [文件/目录]",
+      "options": [
+        {"flag": "-h", "desc": "以人类可读方式显示"},
+        {"flag": "-s", "desc": "只显示总计"},
+        {"flag": "--max-depth=1", "desc": "只统计到指定深度"}
+      ],
+      "examples": [
+        {"cmd": "du -h file.txt", "desc": "查看文件大小"},
+        {"cmd": "du -sh /home", "desc": "查看 /home 目录总大小"},
+        {"cmd": "du -h --max-depth=1 /var", "desc": "查看 /var 下各子目录大小"}
+      ],
+      "keywords": ["du", "文件大小", "目录大小", "占用空间", "多大"],
+      "intents": ["查看文件大小", "查看目录占了多少空间", "哪个目录占用最大"]
+    },
+    {
+      "name": "free",
+      "category": "system",
+      "description": "显示内存使用情况",
+      "syntax": "free [选项]",
+      "options": [
+        {"flag": "-h", "desc": "以人类可读方式显示"},
+        {"flag": "-m", "desc": "以 MB 为单位显示"}
+      ],
+      "examples": [
+        {"cmd": "free -h", "desc": "以可读方式查看内存使用情况"},
+        {"cmd": "free -m", "desc": "以 MB 为单位查看内存"}
+      ],
+      "keywords": ["内存", "free", "内存使用", "RAM"],
+      "intents": ["查看内存使用情况", "看看内存还剩多少"]
+    },
+    {
+      "name": "uname",
+      "category": "system",
+      "description": "显示系统信息",
+      "syntax": "uname [选项]",
+      "options": [
+        {"flag": "-a", "desc": "显示所有系统信息"},
+        {"flag": "-r", "desc": "显示内核版本"}
+      ],
+      "examples": [
+        {"cmd": "uname -a", "desc": "显示完整系统信息"},
+        {"cmd": "uname -r", "desc": "查看内核版本"}
+      ],
+      "keywords": ["系统信息", "uname", "内核版本", "系统版本"],
+      "intents": ["查看系统信息", "查看内核版本", "我的Linux是什么版本"]
+    },
+    {
+      "name": "hostname",
+      "category": "system",
+      "description": "显示或设置主机名",
+      "syntax": "hostname [主机名]",
+      "options": [],
+      "examples": [
+        {"cmd": "hostname", "desc": "显示当前主机名"},
+        {"cmd": "hostnamectl", "desc": "显示详细主机信息"}
+      ],
+      "keywords": ["主机名", "hostname", "机器名"],
+      "intents": ["查看主机名", "我的机器叫什么名字"]
+    },
+    {
+      "name": "whoami",
+      "category": "system",
+      "description": "显示当前用户名",
+      "syntax": "whoami",
+      "options": [],
+      "examples": [
+        {"cmd": "whoami", "desc": "显示当前登录的用户名"}
+      ],
+      "keywords": ["当前用户", "whoami", "我是谁", "用户名"],
+      "intents": ["查看当前用户", "我是谁", "我现在是哪个用户"]
+    },
+    {
+      "name": "date",
+      "category": "system",
+      "description": "显示或设置系统日期和时间",
+      "syntax": "date [选项]",
+      "options": [
+        {"flag": "+%Y-%m-%d", "desc": "格式化显示日期"},
+        {"flag": "+%H:%M:%S", "desc": "格式化显示时间"}
+      ],
+      "examples": [
+        {"cmd": "date", "desc": "显示当前日期时间"},
+        {"cmd": "date '+%Y-%m-%d %H:%M:%S'", "desc": "格式化显示日期时间"}
+      ],
+      "keywords": ["日期", "时间", "date", "当前时间"],
+      "intents": ["查看当前时间", "显示系统日期"]
+    },
+    {
+      "name": "ping",
+      "category": "network",
+      "description": "测试网络连通性",
+      "syntax": "ping [选项] 目标地址",
+      "options": [
+        {"flag": "-c 次数", "desc": "指定发送次数"}
+      ],
+      "examples": [
+        {"cmd": "ping google.com", "desc": "测试与 google.com 的连通性"},
+        {"cmd": "ping -c 4 192.168.1.1", "desc": "ping 4次后自动停止"}
+      ],
+      "keywords": ["ping", "网络", "连通", "测试网络", "通不通"],
+      "intents": ["测试网络是否连通", "检查网络连接", "ping一个地址"]
+    },
+    {
+      "name": "curl",
+      "category": "network",
+      "description": "传输数据，支持多种协议（HTTP/HTTPS/FTP等）",
+      "syntax": "curl [选项] URL",
+      "options": [
+        {"flag": "-o 文件", "desc": "将结果保存到文件"},
+        {"flag": "-I", "desc": "只显示响应头"},
+        {"flag": "-s", "desc": "静默模式"},
+        {"flag": "-L", "desc": "跟随重定向"}
+      ],
+      "examples": [
+        {"cmd": "curl https://api.example.com", "desc": "发送 GET 请求"},
+        {"cmd": "curl -o file.zip https://example.com/file.zip", "desc": "下载文件"},
+        {"cmd": "curl -I https://example.com", "desc": "只查看响应头"}
+      ],
+      "keywords": ["curl", "下载", "HTTP", "请求", "API", "网页"],
+      "intents": ["下载文件", "发送HTTP请求", "测试API接口"]
+    },
+    {
+      "name": "wget",
+      "category": "network",
+      "description": "从网络下载文件",
+      "syntax": "wget [选项] URL",
+      "options": [
+        {"flag": "-O 文件", "desc": "指定保存文件名"},
+        {"flag": "-c", "desc": "断点续传"},
+        {"flag": "-q", "desc": "静默下载"}
+      ],
+      "examples": [
+        {"cmd": "wget https://example.com/file.zip", "desc": "下载文件"},
+        {"cmd": "wget -c https://example.com/bigfile.iso", "desc": "断点续传下载大文件"},
+        {"cmd": "wget -O newname.zip https://example.com/file.zip", "desc": "下载并重命名"}
+      ],
+      "keywords": ["wget", "下载", "download", "下载文件"],
+      "intents": ["下载文件", "从网上下载东西"]
+    },
+    {
+      "name": "ifconfig",
+      "category": "network",
+      "description": "查看和配置网络接口（部分系统使用 ip addr 替代）",
+      "syntax": "ifconfig [接口名]",
+      "options": [],
+      "examples": [
+        {"cmd": "ifconfig", "desc": "查看所有网络接口信息"},
+        {"cmd": "ip addr", "desc": "新版命令：查看网络接口和IP地址"}
+      ],
+      "keywords": ["ifconfig", "IP地址", "网络接口", "网卡", "ip addr"],
+      "intents": ["查看IP地址", "查看网络配置", "我的IP是多少"]
+    },
+    {
+      "name": "ssh",
+      "category": "network",
+      "description": "安全远程登录到另一台计算机",
+      "syntax": "ssh [选项] 用户@主机",
+      "options": [
+        {"flag": "-p 端口", "desc": "指定 SSH 端口"},
+        {"flag": "-i 密钥文件", "desc": "指定私钥文件"}
+      ],
+      "examples": [
+        {"cmd": "ssh user@192.168.1.100", "desc": "远程登录到指定主机"},
+        {"cmd": "ssh -p 2222 user@host", "desc": "通过指定端口远程登录"},
+        {"cmd": "ssh -i key.pem user@host", "desc": "使用密钥文件登录"}
+      ],
+      "keywords": ["ssh", "远程登录", "远程连接", "SSH"],
+      "intents": ["远程连接到另一台服务器", "SSH登录"]
+    },
+    {
+      "name": "scp",
+      "category": "network",
+      "description": "在本地和远程主机之间安全复制文件",
+      "syntax": "scp [选项] 源 目标",
+      "options": [
+        {"flag": "-r", "desc": "递归复制目录"},
+        {"flag": "-P 端口", "desc": "指定 SSH 端口"}
+      ],
+      "examples": [
+        {"cmd": "scp file.txt user@host:/home/user/", "desc": "上传文件到远程主机"},
+        {"cmd": "scp user@host:/home/user/file.txt ./", "desc": "从远程主机下载文件"},
+        {"cmd": "scp -r ./dir user@host:/home/user/", "desc": "上传整个目录到远程主机"}
+      ],
+      "keywords": ["scp", "远程复制", "传输文件", "上传", "下载到本地"],
+      "intents": ["传文件到远程服务器", "从远程服务器下载文件", "在电脑之间传文件"]
+    },
+    {
+      "name": "tar",
+      "category": "archive",
+      "description": "打包和解包文件",
+      "syntax": "tar [选项] 文件",
+      "options": [
+        {"flag": "-c", "desc": "创建归档"},
+        {"flag": "-x", "desc": "解包"},
+        {"flag": "-z", "desc": "使用 gzip 压缩/解压"},
+        {"flag": "-j", "desc": "使用 bzip2 压缩/解压"},
+        {"flag": "-v", "desc": "显示过程"},
+        {"flag": "-f", "desc": "指定文件名"}
+      ],
+      "examples": [
+        {"cmd": "tar -czvf archive.tar.gz ./dir", "desc": "打包并 gzip 压缩目录"},
+        {"cmd": "tar -xzvf archive.tar.gz", "desc": "解压 .tar.gz 文件"},
+        {"cmd": "tar -xzvf archive.tar.gz -C /tmp", "desc": "解压到指定目录"},
+        {"cmd": "tar -tvf archive.tar.gz", "desc": "查看压缩包内容"}
+      ],
+      "keywords": ["tar", "压缩", "解压", "打包", "tar.gz", "归档"],
+      "intents": ["解压tar文件", "压缩目录", "打包文件", "解开压缩包"]
+    },
+    {
+      "name": "zip",
+      "category": "archive",
+      "description": "创建 zip 压缩文件",
+      "syntax": "zip [选项] 压缩包名 文件",
+      "options": [
+        {"flag": "-r", "desc": "递归压缩目录"}
+      ],
+      "examples": [
+        {"cmd": "zip archive.zip file.txt", "desc": "压缩文件"},
+        {"cmd": "zip -r archive.zip ./dir", "desc": "压缩整个目录"}
+      ],
+      "keywords": ["zip", "压缩", "zip压缩"],
+      "intents": ["创建zip压缩包", "压缩文件为zip"]
+    },
+    {
+      "name": "unzip",
+      "category": "archive",
+      "description": "解压 zip 文件",
+      "syntax": "unzip [选项] 压缩包",
+      "options": [
+        {"flag": "-d 目录", "desc": "解压到指定目录"},
+        {"flag": "-l", "desc": "列出压缩包内容"}
+      ],
+      "examples": [
+        {"cmd": "unzip archive.zip", "desc": "解压到当前目录"},
+        {"cmd": "unzip archive.zip -d /tmp", "desc": "解压到指定目录"},
+        {"cmd": "unzip -l archive.zip", "desc": "查看压缩包内容"}
+      ],
+      "keywords": ["unzip", "解压zip", "zip解压"],
+      "intents": ["解压zip文件", "打开zip压缩包"]
+    },
+    {
+      "name": "apt",
+      "category": "package",
+      "description": "Debian/Ubuntu 系统的包管理器",
+      "syntax": "apt [选项] [包名]",
+      "options": [
+        {"flag": "update", "desc": "更新软件包列表"},
+        {"flag": "upgrade", "desc": "升级已安装的包"},
+        {"flag": "install", "desc": "安装软件包"},
+        {"flag": "remove", "desc": "卸载软件包"},
+        {"flag": "search", "desc": "搜索软件包"}
+      ],
+      "examples": [
+        {"cmd": "sudo apt update", "desc": "更新软件包列表"},
+        {"cmd": "sudo apt install nginx", "desc": "安装 nginx"},
+        {"cmd": "sudo apt remove nginx", "desc": "卸载 nginx"},
+        {"cmd": "apt search python", "desc": "搜索 python 相关软件包"}
+      ],
+      "keywords": ["apt", "安装软件", "包管理", "ubuntu", "debian", "装软件"],
+      "intents": ["安装软件", "卸载软件", "更新系统软件"]
+    },
+    {
+      "name": "yum",
+      "category": "package",
+      "description": "CentOS/RHEL 系统的包管理器",
+      "syntax": "yum [选项] [包名]",
+      "options": [
+        {"flag": "install", "desc": "安装软件包"},
+        {"flag": "remove", "desc": "卸载软件包"},
+        {"flag": "update", "desc": "更新软件包"},
+        {"flag": "search", "desc": "搜索软件包"}
+      ],
+      "examples": [
+        {"cmd": "sudo yum install nginx", "desc": "安装 nginx"},
+        {"cmd": "sudo yum update", "desc": "更新所有软件包"},
+        {"cmd": "yum search python", "desc": "搜索软件包"}
+      ],
+      "keywords": ["yum", "安装软件", "包管理", "centos", "rhel"],
+      "intents": ["在CentOS上安装软件", "CentOS包管理"]
+    },
+    {
+      "name": "systemctl",
+      "category": "system",
+      "description": "管理系统服务（systemd）",
+      "syntax": "systemctl [操作] [服务名]",
+      "options": [
+        {"flag": "start", "desc": "启动服务"},
+        {"flag": "stop", "desc": "停止服务"},
+        {"flag": "restart", "desc": "重启服务"},
+        {"flag": "status", "desc": "查看服务状态"},
+        {"flag": "enable", "desc": "设置开机自启"},
+        {"flag": "disable", "desc": "取消开机自启"}
+      ],
+      "examples": [
+        {"cmd": "sudo systemctl start nginx", "desc": "启动 nginx 服务"},
+        {"cmd": "sudo systemctl status nginx", "desc": "查看 nginx 服务状态"},
+        {"cmd": "sudo systemctl enable nginx", "desc": "设置 nginx 开机自启"},
+        {"cmd": "sudo systemctl restart nginx", "desc": "重启 nginx 服务"}
+      ],
+      "keywords": ["systemctl", "服务", "启动服务", "停止服务", "service", "systemd"],
+      "intents": ["启动某个服务", "查看服务状态", "重启服务", "设置开机自启"]
+    },
+    {
+      "name": "history",
+      "category": "system",
+      "description": "显示命令历史记录",
+      "syntax": "history [选项]",
+      "options": [
+        {"flag": "history N", "desc": "显示最近 N 条命令"},
+        {"flag": "!N", "desc": "执行历史中第 N 条命令"}
+      ],
+      "examples": [
+        {"cmd": "history", "desc": "显示所有命令历史"},
+        {"cmd": "history 20", "desc": "显示最近20条命令"},
+        {"cmd": "history | grep ssh", "desc": "搜索历史中包含 ssh 的命令"}
+      ],
+      "keywords": ["history", "历史", "命令历史", "之前的命令"],
+      "intents": ["查看之前输入过的命令", "搜索历史命令"]
+    },
+    {
+      "name": "man",
+      "category": "system",
+      "description": "查看命令的手册页（帮助文档）",
+      "syntax": "man 命令名",
+      "options": [],
+      "examples": [
+        {"cmd": "man ls", "desc": "查看 ls 命令的完整帮助"},
+        {"cmd": "man grep", "desc": "查看 grep 命令的手册"}
+      ],
+      "keywords": ["man", "帮助", "手册", "帮助文档", "怎么用"],
+      "intents": ["查看某个命令怎么用", "查看命令帮助文档"]
+    },
+    {
+      "name": "echo",
+      "category": "text",
+      "description": "输出文本或变量值",
+      "syntax": "echo [选项] 文本",
+      "options": [
+        {"flag": "-n", "desc": "不输出行末换行符"},
+        {"flag": "-e", "desc": "启用转义字符解释"}
+      ],
+      "examples": [
+        {"cmd": "echo 'Hello World'", "desc": "输出 Hello World"},
+        {"cmd": "echo $HOME", "desc": "显示 HOME 环境变量的值"},
+        {"cmd": "echo 'text' > file.txt", "desc": "将文本写入文件（覆盖）"},
+        {"cmd": "echo 'more' >> file.txt", "desc": "将文本追加到文件"}
+      ],
+      "keywords": ["echo", "输出", "打印", "显示文本", "写入文件"],
+      "intents": ["输出一段文字", "查看变量值", "写内容到文件"]
+    },
+    {
+      "name": "ln",
+      "category": "file",
+      "description": "创建链接（软链接/硬链接）",
+      "syntax": "ln [选项] 源文件 链接名",
+      "options": [
+        {"flag": "-s", "desc": "创建软链接（符号链接）"}
+      ],
+      "examples": [
+        {"cmd": "ln -s /path/to/file link_name", "desc": "创建软链接"},
+        {"cmd": "ln -s /var/www/html /home/user/web", "desc": "给目录创建软链接"}
+      ],
+      "keywords": ["ln", "链接", "软链接", "快捷方式", "symlink"],
+      "intents": ["创建快捷方式", "创建软链接"]
+    },
+    {
+      "name": "wc",
+      "category": "text",
+      "description": "统计文件的行数、字数和字节数",
+      "syntax": "wc [选项] 文件名",
+      "options": [
+        {"flag": "-l", "desc": "只统计行数"},
+        {"flag": "-w", "desc": "只统计字数"},
+        {"flag": "-c", "desc": "只统计字节数"}
+      ],
+      "examples": [
+        {"cmd": "wc file.txt", "desc": "统计文件的行数、字数、字节数"},
+        {"cmd": "wc -l file.txt", "desc": "只统计文件行数"},
+        {"cmd": "cat file.txt | wc -l", "desc": "通过管道统计行数"}
+      ],
+      "keywords": ["wc", "行数", "字数", "统计", "多少行"],
+      "intents": ["统计文件有多少行", "计算文件字数"]
+    },
+    {
+      "name": "sort",
+      "category": "text",
+      "description": "对文本行进行排序",
+      "syntax": "sort [选项] 文件名",
+      "options": [
+        {"flag": "-n", "desc": "按数值排序"},
+        {"flag": "-r", "desc": "反向排序"},
+        {"flag": "-u", "desc": "去重"},
+        {"flag": "-k N", "desc": "按第 N 列排序"}
+      ],
+      "examples": [
+        {"cmd": "sort file.txt", "desc": "按字母顺序排序"},
+        {"cmd": "sort -n numbers.txt", "desc": "按数值大小排序"},
+        {"cmd": "sort -u file.txt", "desc": "排序并去重"}
+      ],
+      "keywords": ["sort", "排序", "排列"],
+      "intents": ["对文件内容排序", "按数字大小排序"]
+    },
+    {
+      "name": "uniq",
+      "category": "text",
+      "description": "去除相邻的重复行",
+      "syntax": "uniq [选项] 文件名",
+      "options": [
+        {"flag": "-c", "desc": "统计每行出现的次数"},
+        {"flag": "-d", "desc": "只显示重复的行"}
+      ],
+      "examples": [
+        {"cmd": "sort file.txt | uniq", "desc": "排序后去重"},
+        {"cmd": "sort file.txt | uniq -c", "desc": "统计每行出现次数"},
+        {"cmd": "sort file.txt | uniq -d", "desc": "只显示重复的行"}
+      ],
+      "keywords": ["uniq", "去重", "重复", "重复行"],
+      "intents": ["去除重复行", "找出重复的内容"]
+    },
+    {
+      "name": "xargs",
+      "category": "text",
+      "description": "将标准输入转换为命令行参数",
+      "syntax": "命令 | xargs [选项] 命令",
+      "options": [
+        {"flag": "-0", "desc": "以 null 分隔输入（配合 find -print0）"},
+        {"flag": "-I {}", "desc": "指定替换字符串"}
+      ],
+      "examples": [
+        {"cmd": "find . -name '*.tmp' | xargs rm", "desc": "删除所有 .tmp 文件"},
+        {"cmd": "cat list.txt | xargs -I {} cp {} /backup/", "desc": "批量复制文件"}
+      ],
+      "keywords": ["xargs", "批量", "管道", "参数传递"],
+      "intents": ["批量处理文件", "把列表传给命令处理"]
+    },
+    {
+      "name": "sed",
+      "category": "text",
+      "description": "流编辑器，用于文本替换和处理",
+      "syntax": "sed [选项] '命令' 文件名",
+      "options": [
+        {"flag": "s/旧/新/g", "desc": "全局替换"},
+        {"flag": "-i", "desc": "直接修改文件"},
+        {"flag": "Nd", "desc": "删除第 N 行"}
+      ],
+      "examples": [
+        {"cmd": "sed 's/old/new/g' file.txt", "desc": "替换文件中的 old 为 new"},
+        {"cmd": "sed -i 's/old/new/g' file.txt", "desc": "直接修改文件进行替换"},
+        {"cmd": "sed '5d' file.txt", "desc": "删除第5行"}
+      ],
+      "keywords": ["sed", "替换", "文本替换", "批量替换", "编辑"],
+      "intents": ["替换文件中的文字", "批量修改文件内容"]
+    },
+    {
+      "name": "awk",
+      "category": "text",
+      "description": "文本处理和报表生成工具",
+      "syntax": "awk '模式 {动作}' 文件名",
+      "options": [
+        {"flag": "{print $N}", "desc": "打印第 N 列"},
+        {"flag": "-F 分隔符", "desc": "指定字段分隔符"}
+      ],
+      "examples": [
+        {"cmd": "awk '{print $1}' file.txt", "desc": "打印第一列"},
+        {"cmd": "awk -F: '{print $1}' /etc/passwd", "desc": "以冒号分隔打印第一列"},
+        {"cmd": "awk '$3 > 100' file.txt", "desc": "打印第三列大于100的行"}
+      ],
+      "keywords": ["awk", "列", "提取", "字段", "报表"],
+      "intents": ["提取文件的某一列", "按条件处理文本"]
+    },
+    {
+      "name": "crontab",
+      "category": "system",
+      "description": "管理定时任务",
+      "syntax": "crontab [选项]",
+      "options": [
+        {"flag": "-e", "desc": "编辑定时任务"},
+        {"flag": "-l", "desc": "列出当前定时任务"},
+        {"flag": "-r", "desc": "删除所有定时任务"}
+      ],
+      "examples": [
+        {"cmd": "crontab -e", "desc": "编辑定时任务"},
+        {"cmd": "crontab -l", "desc": "查看当前定时任务列表"}
+      ],
+      "keywords": ["crontab", "定时", "定时任务", "cron", "计划任务"],
+      "intents": ["设置定时任务", "让命令定时执行", "查看定时任务"]
+    },
+    {
+      "name": "env",
+      "category": "system",
+      "description": "显示或设置环境变量",
+      "syntax": "env [变量=值] [命令]",
+      "options": [],
+      "examples": [
+        {"cmd": "env", "desc": "显示所有环境变量"},
+        {"cmd": "echo $PATH", "desc": "查看 PATH 环境变量"},
+        {"cmd": "export MY_VAR=value", "desc": "设置环境变量"}
+      ],
+      "keywords": ["env", "环境变量", "变量", "PATH"],
+      "intents": ["查看环境变量", "设置环境变量"]
+    },
+    {
+      "name": "clear",
+      "category": "system",
+      "description": "清空终端屏幕",
+      "syntax": "clear",
+      "options": [],
+      "examples": [
+        {"cmd": "clear", "desc": "清屏"}
+      ],
+      "keywords": ["clear", "清屏", "清空屏幕", "清理终端"],
+      "intents": ["清空终端", "清屏"]
+    }
+  ]
+}
